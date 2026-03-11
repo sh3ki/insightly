@@ -1,4 +1,4 @@
-package com.portfolio.insightly
+package com.insightly.app
 
 import io.flutter.embedding.android.FlutterActivity
 
