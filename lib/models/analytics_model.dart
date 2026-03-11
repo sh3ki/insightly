@@ -4,7 +4,6 @@ class MetricCard {
   final String value;
   final String change;
   final bool isPositive;
-  final String emoji;
   final String unit;
 
   const MetricCard({
@@ -13,7 +12,6 @@ class MetricCard {
     required this.value,
     required this.change,
     required this.isPositive,
-    required this.emoji,
     this.unit = '',
   });
 }
@@ -29,20 +27,17 @@ class ReportItem {
   final String name;
   final double value;
   final double percentage;
-  final String emoji;
 
   const ReportItem({
     required this.name,
     required this.value,
     required this.percentage,
-    required this.emoji,
   });
 }
 
 class Goal {
   final String id;
   final String title;
-  final String emoji;
   final double target;
   final double current;
   final String unit;
@@ -52,7 +47,6 @@ class Goal {
   Goal({
     required this.id,
     required this.title,
-    required this.emoji,
     required this.target,
     required this.current,
     required this.unit,
