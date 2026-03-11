@@ -3,39 +3,30 @@ import 'package:flutter/material.dart';
 class AppTheme {
   AppTheme._();
 
-  static const Color primary = Color(0xFF1E40AF);
-  static const Color secondary = Color(0xFFF97316);
-  static const Color accent = Color(0xFF10B981);
-  static const Color surface = Color(0xFFF0F4FF);
+  // Insightly — Midnight Teal Palette
+  static const Color primary = Color(0xFF0D7377);       // Deep teal
+  static const Color secondary = Color(0xFFFDCB6E);     // Warm gold
+  static const Color accent = Color(0xFF00B894);         // Mint green
+  static const Color surface = Color(0xFFF5F6FA);        // Cool gray
+  static const Color cardBg = Color(0xFFFFFFFF);
+  static const Color textPrimary = Color(0xFF2D3436);
+  static const Color textSecondary = Color(0xFF8395A7);
+  static const Color divider = Color(0xFFE8EAED);
 
   static const List<Color> chartColors = [
-    Color(0xFF1E40AF), Color(0xFFF97316), Color(0xFF10B981),
-    Color(0xFF8B5CF6), Color(0xFFEC4899), Color(0xFFF59E0B),
+    Color(0xFF0D7377),
+    Color(0xFFFDCB6E),
+    Color(0xFF00B894),
+    Color(0xFF6C5CE7),
+    Color(0xFFE17055),
+    Color(0xFF74B9FF),
   ];
 
-  static LinearGradient get heroGradient => const LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [Color(0xFF1E40AF), Color(0xFF3B82F6)],
+  static BoxShadow get cardShadow => BoxShadow(
+    color: const Color(0xFF2D3436).withOpacity(0.06),
+    blurRadius: 12,
+    offset: const Offset(0, 3),
   );
-
-  static LinearGradient get orangeGradient => const LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: [Color(0xFFF97316), Color(0xFFEF4444)],
-  );
-
-  static LinearGradient get greenGradient => const LinearGradient(
-    colors: [Color(0xFF10B981), Color(0xFF059669)],
-  );
-
-  static List<BoxShadow> get cardShadow => [
-    BoxShadow(color: primary.withOpacity(0.12), blurRadius: 16, offset: const Offset(0, 4)),
-  ];
-
-  static List<BoxShadow> get softShadow => [
-    BoxShadow(color: Colors.black.withOpacity(0.06), blurRadius: 10, offset: const Offset(0, 2)),
-  ];
 
   static ThemeData get lightTheme {
     final base = ThemeData(
@@ -44,17 +35,26 @@ class AppTheme {
     );
     return base.copyWith(
       scaffoldBackgroundColor: surface,
-      textTheme: base.textTheme,
-      appBarTheme: AppBarTheme(
+      appBarTheme: const AppBarTheme(
         backgroundColor: primary,
         foregroundColor: Colors.white,
         elevation: 0,
         titleTextStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Colors.white),
       ),
-      navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: Colors.white,
-        indicatorColor: primary.withOpacity(0.12),
-        labelTextStyle: WidgetStateProperty.all(TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
+      cardTheme: CardTheme(
+        elevation: 0,
+        color: cardBg,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: const BorderSide(color: divider)),
+        margin: EdgeInsets.zero,
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: primary,
+          foregroundColor: Colors.white,
+          elevation: 0,
+          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        ),
       ),
     );
   }
